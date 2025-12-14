@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+</head>
+
+<body>
+
+<h2>Registration Form</h2>
+
+<form onsubmit="return validateForm()">
+
+    Roll No:
+    <input type="text" id="roll">
+    <span id="rollErr"></span>
+    <br><br>
+
+    Name:
+    <input type="text" id="name">
+    <span id="nameErr"></span>
+    <br><br>
+
+    Phone:
+    <input type="text" id="phone">
+    <span id="phoneErr"></span>
+    <br><br>
+
+    Email:
+    <input type="text" id="email">
+    <span id="emailErr"></span>
+    <br><br>
+
+    Password:
+    <input type="password" id="pass">
+    <br><br>
+
+    Confirm Password:
+    <input type="password" id="cpass">
+    <span id="passErr"></span>
+    <br><br>
+
+    <input type="submit" value="Register">
+    <input type="reset" value="Reset">
+
+</form>
+
+<script>
+function validateForm() {
+
+    // Get values
+    var roll = document.getElementById("roll").value;
+    var name = document.getElementById("name").value;
+    var phone = document.getElementById("phone").value;
+    var email = document.getElementById("email").value;
+    var pass = document.getElementById("pass").value;
+    var cpass = document.getElementById("cpass").value;
+
+    // Clear messages
+    document.getElementById("rollErr").innerHTML = "";
+    document.getElementById("nameErr").innerHTML = "";
+    document.getElementById("phoneErr").innerHTML = "";
+    document.getElementById("emailErr").innerHTML = "";
+    document.getElementById("passErr").innerHTML = "";
+
+    // Empty validation
+    if (roll == "" || name == "" || phone == "" || email == "" || pass == "" || cpass == "") {
+        alert("All fields are mandatory");
+        return false;
+    }
+
+    // Roll No validation
+    if (roll.search(/[0-9]{4}-[0-9]{2}-[0-9]{3}-[0-9]{3}$/) == -1) {
+        document.getElementById("rollErr").innerHTML = "Invalid Roll No";
+        return false;
+    }
+
+    // Name validation
+    if (name.search(/[A-Z a-z]*$/) == -1) {
+        document.getElementById("nameErr").innerHTML = "Invalid Name";
+        return false;
+    }
+
+    // Phone validation
+    if (phone.search(/[0-9]{10}$/) == -1) {
+        document.getElementById("phoneErr").innerHTML = "Invalid Phone Number";
+        return false;
+    }
+
+    // Email validation
+    if (email.search(/[A-Z a-z 0-9._]*@[A-Z a-z]*\.[A-Z a-z]*$/) == -1) {
+        document.getElementById("emailErr").innerHTML = "Invalid Email";
+        return false;
+    }
+
+    // Password match validation
+    if (pass != cpass) {
+        document.getElementById("passErr").innerHTML = "Passwords do not match";
+        return false;
+    }
+
+    alert("Registration Successful");
+    return true;
+}
+</script>
+
+</body>
+</html>

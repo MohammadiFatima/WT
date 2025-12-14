@@ -1,0 +1,10 @@
+.container {
+    background-color: lightgray;
+  border: 2px solid black;
+  padding: 100px;
+  text-align: center;
+}
+
+.text {
+  color: green;
+}

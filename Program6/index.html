@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Handling Demo</title>
+
+    <script>
+        // onload event
+        function pageLoad() {
+            alert("Page Loaded Successfully");
+        }
+
+        // onsubmit event
+        function validateForm() {
+            alert("Form Submitted");
+            return true;
+        }
+
+        // focus event
+        function onFocusInput() {
+            document.getElementById("name").style.backgroundColor = "lightyellow";
+        }
+
+        // blur event
+        function onBlurInput() {
+            document.getElementById("name").style.backgroundColor = "white";
+        }
+    </script>
+</head>
+
+<body onload="pageLoad()">
+
+<h2 id="heading">Event Handling Example</h2>
+
+<form onsubmit="return validateForm()">
+
+    Name:
+    <input type="text" id="name"
+           onfocus="onFocusInput()"
+           onblur="onBlurInput()">
+    <br><br>
+
+    <input type="submit" value="Submit">
+</form>
+
+<br>
+
+<button id="btn">Click Me</button>
+
+<script>
+    // DOM manipulation using addEventListener
+    var button = document.getElementById("btn");
+    var heading = document.getElementById("heading");
+
+    // click event
+    button.onclick = function () {
+        alert("Button Clicked");
+    };
+
+    // mouseover event
+    heading.addEventListener("mouseover", function () {
+        heading.style.color = "red";
+    });
+
+    // mouseout event
+    heading.addEventListener("mouseout", function () {
+        heading.style.color = "black";
+    });
+</script>
+
+</body>
+</html>

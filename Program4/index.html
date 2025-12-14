@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dynamic Web Page</title>
+</head>
+
+<body>
+
+<h2 id="greeting"></h2>
+<p id="date"></p>
+<p id="lucky"></p>
+<p id="modified"></p>
+
+<script>
+    // Date object
+    var today = new Date();
+    var hour = today.getHours();
+
+    // Greeting based on time
+    var message;
+    if (hour < 12) {
+        message = "Good Morning";
+    } else if (hour < 18) {
+        message = "Good Afternoon";
+    } else {
+        message = "Good Evening";
+    }
+
+    // Display greeting
+    document.getElementById("greeting").innerHTML = message;
+
+    // Display current date
+    document.getElementById("date").innerHTML =
+        "Today's Date: " + today.toDateString();
+
+    // Math object – random lucky number
+    var luckyNumber = Math.floor(Math.random() * 100) + 1;
+    document.getElementById("lucky").innerHTML =
+        "Your Lucky Number: " + luckyNumber;
+
+    // Last modified information
+    document.getElementById("modified").innerHTML =
+        "Last Modified: " + document.lastModified;
+</script>
+
+</body>
+</html>
